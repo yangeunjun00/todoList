@@ -1,0 +1,38 @@
+import { useState } from "react";
+import reactLogo from "./assets/react.svg";
+import viteLogo from "/vite.svg";
+import "./App.css";
+function App() {
+  const [input, setInput] = useState("");
+  const [todos, setTodos] = useState([]);
+  -function deleteClick() {};
+  function saveTodo() {}
+  const handleClick = () => {
+    if (input.trim() === "") return; //입력이 공백인지 검사하기 trim써서
+    setTodos([...todos, input]); //... -> 전개연산자  배열안의 모든 인덱스 삽입하는거
+    setInput(""); //입력하면 다시 공백으로 만들어주기
+  };
+  return (
+    <div className="all">
+      <input
+        className="input"
+        type="text"
+        value={input}
+        onChange={(e) => setInput(e.target.value)}
+        placeholder="할일을 적으시게"
+      />
+      <button className="button" onClick={handleClick}>
+        추가
+      </button>
+      {todos.map((todo, input) => (
+        <div className="list">
+          <li className="todo" key={input}>
+            {todo}
+          </li>
+          <button onClick={deleteClick}>제거제거제거</button>
+        </div>
+      ))}
+    </div>
+  );
+}
+export default App;
