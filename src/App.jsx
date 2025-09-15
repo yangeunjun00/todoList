@@ -1,12 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
 function App() {
   const [input, setInput] = useState("");
-  const [todos, setTodos] = useState([]);
-  -function deleteClick() {};
-  function saveTodo() {}
+  const [todos, setTodos] = useState(() => {
+    const save = localStorage.getItem("todos");
+    return save ? JSON.parse(save) : [];
+  });
+  useEffect(() => {
+    localStorage.setItem("todos", JSON.stringify(todos));
+  }, [todos]);
+  function deleteClick(index) {
+    setTodos(todos.filter((_, i) => i !== index)); //필터 매서드 이용해서 투두 배열중에서 삭제할 인덱스가 아닌거만 남겨놓기
+  }
   const handleClick = () => {
     if (input.trim() === "") return; //입력이 공백인지 검사하기 trim써서
     setTodos([...todos, input]); //... -> 전개연산자  배열안의 모든 인덱스 삽입하는거
@@ -24,12 +31,14 @@ function App() {
       <button className="button" onClick={handleClick}>
         추가
       </button>
-      {todos.map((todo, input) => (
+      {todos.map((todo, index) => (
         <div className="list">
-          <li className="todo" key={input}>
+          <li className="todo" key={index}>
             {todo}
           </li>
-          <button onClick={deleteClick}>제거제거제거</button>
+          <button className="del" onClick={() => deleteClick(index)}>
+            제거제거제거
+          </button>
         </div>
       ))}
     </div>
