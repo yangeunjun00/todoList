@@ -1,13 +1,20 @@
 import { useState, useEffect } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
+
 import "./App.css";
 function App() {
   const [input, setInput] = useState("");
+  const [ch, setCh] = useState([]);
   const [todos, setTodos] = useState(() => {
     const save = localStorage.getItem("todos");
     return save ? JSON.parse(save) : [];
   });
+  const Check = (index) => {
+    setCh((prev) => {
+      const newCh = [...prev];
+      newCh[index] = !newCh[index];
+      return newCh;
+    });
+  };
   useEffect(() => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
@@ -33,11 +40,23 @@ function App() {
       </button>
       {todos.map((todo, index) => (
         <div className="list">
-          <li className="todo" key={index}>
+          {" "}
+          <input
+            type="checkbox"
+            checked={ch[index] || false}
+            onChange={() => Check(index)}
+          ></input>
+          <span
+            className="todo"
+            key={index}
+            style={{
+              textDecoration: ch[index] ? "line-through" : "none",
+            }}
+          >
             {todo}
-          </li>
+          </span>
           <button className="del" onClick={() => deleteClick(index)}>
-            제거제거제거
+            제거
           </button>
         </div>
       ))}
