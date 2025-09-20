@@ -20,8 +20,12 @@ div {
 }
 .todo {
   font-size: large;
-  border: solid black 3px;
+  border: solid black 1px;
   padding: 10px;
   border-radius: 12px;
   margin: 20px;
+}
+.del {
+  height: 40px;
+  border-radius: 8px;
 }
